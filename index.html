@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celebrate with Me - Birthday 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2942 100%);
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+        
+        .floating-icons {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .icon {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(5deg); }
+            50% { transform: translateY(-60px) rotate(-5deg); }
+            75% { transform: translateY(-30px) rotate(3deg); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(26, 41, 66, 0.3));
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+        
+        h1 {
+            font-size: 3.5em;
+            color: #d4af37;
+            text-shadow: 2px 2px 8px rgba(212, 175, 55, 0.5);
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 2px 2px 8px rgba(212, 175, 55, 0.5); }
+            to { text-shadow: 2px 2px 20px rgba(212, 175, 55, 0.8); }
+        }
+        
+        .subtitle {
+            font-size: 1.8em;
+            color: #f0e6d2;
+            margin-bottom: 10px;
+        }
+        
+        .date {
+            font-size: 1.3em;
+            color: #d4af37;
+            font-weight: bold;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, rgba(26, 41, 66, 0.9), rgba(10, 22, 40, 0.9));
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.4);
+        }
+        
+        .card h2 {
+            color: #d4af37;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+        }
+        
+        .card p, .card ul {
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #e5e5e5;
+        }
+        
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .card ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .card ul li:before {
+            content: "✨ ";
+            color: #d4af37;
+            font-weight: bold;
+        }
+        
+        .emphasis {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(212, 175, 55, 0.1));
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .gift-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: #0a1628;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin: 10px 10px 10px 0;
+            font-weight: bold;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .gift-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        .rules {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(26, 41, 66, 0.3));
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .rules strong {
+            color: #d4af37;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #d4af37;
+            font-size: 1.2em;
+        }
+        
+        .sparkle {
+            color: #d4af37;
+            font-size: 1.5em;
+            display: inline-block;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-icons" id="floatingIcons"></div>
+    
+    <div class="container">
+        <header>
+            <h1>🎉 Celebrate with Me! 🎉</h1>
+            <div class="subtitle">A Birthday Lip Sync Battle Extravaganza</div>
+            <div class="date">January 9th, 2026 • Turning 45 • My Favorite Number: 26</div>
+        </header>
+        
+        <div class="card">
+            <h2>🎤 The Main Event: Virtual Lip Sync Battle</h2>
+            <p>This year, I'm doing something different! I want to celebrate my birthday with the most epic virtual lip sync battle ever. Here's what I'm asking:</p>
+            
+            <div class="rules">
+                <p><strong>What to Do:</strong></p>
+                <ul>
+                    <li>Record yourself doing a lip sync performance to ANY song you choose</li>
+                    <li>Full costume required - no shortcuts! Really put thought into it</li>
+                    <li>Take your time, do multiple takes - make it perfect!</li>
+                    <li>Upload your video to the shared Google Drive (link coming soon)</li>
+                    <li>Keep your costume - you'll wear it again on the live call!</li>
+                </ul>
+            </div>
+            
+            <div class="rules">
+                <p><strong>The Big Day:</strong></p>
+                <ul>
+                    <li>On my birthday (or birthday week), we'll all get on a Zoom call</li>
+                    <li>Everyone shares their screen to show their video</li>
+                    <li>We vote on the best performance</li>
+                    <li>Wear your costume during the call!</li>
+                    <li>Any genre, any era, any song - just make it YOU</li>
+                </ul>
+            </div>
+            
+            <div class="emphasis">
+                <p><strong>Important:</strong> Once you submit your video, it's mine! No take-backs, no asking me not to show anyone. This is my birthday gift from you, so do your absolute best. I may or may not share it - that's up to me! 😊</p>
+            </div>
+            
+            <p style="margin-top: 20px;">I'm hoping to get at least 10 people to participate. Friends, friends of friends - everyone is welcome to join in celebrating with me! This is about fun, creativity, and bringing people together.</p>
+        </div>
+        
+        <div class="card">
+            <h2>💭 A Moment of Reflection</h2>
+            <div class="emphasis">
+                <p>Remember all those times when...</p>
+                <ul style="margin-top: 15px;">
+                    <li>My birthday came and went without much fanfare?</li>
+                    <li>You didn't call or weren't present?</li>
+                    <li>I didn't ask for anything because my birthday is right after the holidays?</li>
+                    <li>There wasn't enough time to plan something special?</li>
+                </ul>
+                <p style="margin-top: 20px;"><strong>This year is different.</strong> I'm giving you FOUR MONTHS notice. No excuses about Thanksgiving, Christmas, and New Year's being too close. I don't ask for much, but this year, I'm asking for this. <span class="sparkle">✨</span></p>
+                <p style="margin-top: 15px; font-size: 1.3em; color: #d4af37;"><strong>Be present this time. Show up for me. 2026 is my year!</strong></p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>🎁 Gift Ideas (If You're Feeling Generous)</h2>
+            <p>The lip sync battle is what I really want, but if you'd also like to give a gift, here are some ideas that would truly help me:</p>
+            
+            <div class="rules" style="margin-top: 20px;">
+                <p><strong>🤖 AI & Tech (My Growing Interest!):</strong></p>
+                <ul>
+                    <li><strong>AI Wearables</strong> - AI glasses (I definitely want to try these!), wearable devices I can clip on my clothes to take notes and record for later (perfect for doctor appointments and meetings)</li>
+                    <li><strong>New Computer</strong> - I NEED a really nice new computer. This is a big one, so if you've got the funds and four months to plan, this would be amazing</li>
+                    <li><strong>Mechanical Keyboard</strong> - A Bluetooth mechanical keyboard in my favorite colors (gold/navy) with interchangeable keys would be incredible</li>
+                    <li><strong>Multiple Screen Setup</strong> - Additional monitors or larger screens for my workspace - crucial for my productivity</li>
+                </ul>
+            </div>
+            
+            <div class="rules">
+                <p><strong>💆‍♀️ Wellness & Self-Care:</strong></p>
+                <ul>
+                    <li><strong>In-Home Massage Services</strong> - Gift certificates for a massage therapist who comes to my home (it's hard for me to get out)</li>
+                    <li><strong>Acupuncture Gift Cards</strong> - For local places in my area (I'll go to them for this!)</li>
+                </ul>
+            </div>
+            
+            <div class="rules">
+                <p><strong>🚂 Experiences & Memories:</strong></p>
+                <ul>
+                    <li><strong>Train Trip</strong> - Ideas or gift cards for a short, fun train journey somewhere scenic</li>
+                    <li><strong>Postcards!</strong> - When you travel, send me a postcard in the ACTUAL MAIL. My best friend Ray does this and it brings me so much joy. Knowing you thought of me while you were away would make me so happy. This is an ongoing gift that keeps surprising me!</li>
+                    <li><strong>Photos of You</strong> - Pictures of you doing fun stuff, making memories</li>
+                </ul>
+            </div>
+            
+            <div class="emphasis" style="margin-top: 20px;">
+                <p><strong>What I DON'T want:</strong> Please no flowers or plants that need care, no trinkets I have to find a place for. I want thoughts, memories, and things that help me grow and thrive!</p>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <p><strong>Feel free to coordinate with others!</strong> If a few people want to chip in together for the big-ticket items like a computer or multiple monitors, that would be wonderful. You have four months to plan!</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>🌟 Why This Matters to Me</h2>
+            <p>I'm someone who loves acts of service. When people take time and effort to create something special for me, it means the world. This lip sync battle is exactly that - it's asking you to put thought, creativity, and effort into celebrating me.</p>
+            <p style="margin-top: 15px;">I want this to be FUN for you too! It's a project, it's creative, and it's a way for us all to come together. I think it'll bring joy not just to me, but to everyone who participates. Let's make this birthday one to remember!</p>
+            <p style="margin-top: 15px; color: #d4af37; font-weight: bold;">I'm a great person, I don't ask for much, and I truly believe this will be amazing. Let's do this together! And yes, my list might grow - I'll update it as I think of more things!</p>
+        </div>
+        
+        <footer>
+            <p><span class="sparkle">✨</span> Thank you for making my 45th birthday special <span class="sparkle">✨</span></p>
+            <p style="margin-top: 10px; font-size: 0.9em;">January 9th, 2026 - Mark your calendars!</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Create floating icons
+        const icons = ['🌸', '🌺', '🌻', '🌷', '🌹', '🧶', '✂️', '🎨', '🌿', '🍃', '⭐', '✨', '🎭'];
+        const container = document.getElementById('floatingIcons');
+        
+        for (let i = 0; i < 30; i++) {
+            const icon = document.createElement('div');
+            icon.className = 'icon';
+            icon.textContent = icons[Math.floor(Math.random() * icons.length)];
+            icon.style.left = Math.random() * 100 + '%';
+            icon.style.top = Math.random() * 100 + '%';
+            icon.style.animationDelay = Math.random() * 5 + 's';
+            icon.style.animationDuration = (10 + Math.random() * 10) + 's';
+            container.appendChild(icon);
+        }
+        
+        // Add subtle card entrance animations
+        const cards = document.querySelectorAll('.card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            });
+        });
+        
+        cards.forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
